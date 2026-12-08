@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clothing Story</title>
+    <title>Contato | Clothing Story</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="shortcut icon" href="imagems/favicon.png" type="image/png">
 </head>
@@ -20,44 +20,40 @@
                 <li><a href="produtos.html">Produtos</a></li>
                 <li><a href="quemSomos.html">Quem somos</a></li>
                 <li><a href="contato.html">Contato</a></li>
+                <li><button type="button" class="btnCarrinho" id="abrirCarrinho">🛍️ Sacola (<span id="qtdCarrinho">0</span>)</button></li>
             </ul>
         </nav>
     </header>
     <main class="container">
-        <section class="banner">
+        <section class="banner menor">
             <div class="bannerTexto">
-                <h1>Clothing store a sua melhor loja de roupas</h1>
-                <p>A **Clothing Store** é o destino ideal para mulheres que amam moda, estilo e autenticidade.</p>
+                <h1>Fale com a gente</h1>
+                <p>Dúvidas, sugestões ou pedidos: escreva para nós.</p>
             </div>
         </section>
-        <div class="carrosselContainer" style="--width: 100px; --height:70px ; --quantity: 10;">
-            <div class="carrossel">
-                <div class="item" style="--delay: 1s"><img src="imagems/adidas.png" alt="" img=""></div>
-                <div class="item" style="--delay: 2s"><img src="imagems/giorgioArmani.jpg" alt="" img=""></div>
-                <div class="item" style="--delay: 3s"><img src="imagems/chanel.png" alt="" img=""></div>
-                <div class="item" style="--delay: 4s"><img src="imagems/luisVuitton.jpg" alt="" img=""></div>
-                <div class="item" style="--delay: 5s"><img src="imagems/calvinKlein.png" alt="" img=""></div>
-                <div class="item" style="--delay: 6s"><img src="imagems/versace.jpg" alt="" img=""></div>
-                <div class="item" style="--delay: 7s"><img src="imagems/dolceGabbana.png" alt="" img=""></div>
-                <div class="item" style="--delay: 8s"><img src="imagems/prada.jpg" alt="" img=""></div>
-                <div class="item" style="--delay: 9s"><img src="imagems/gucci.png" alt="" img=""></div>
-                <div class="item" style="--delay: 10s"><img src="imagems/levis.jpg" img=""></div>
-            </div>
-        </div>
+        <section class="contato">
+            <form class="cartao" id="formContato">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" required>
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required>
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" rows="6" required></textarea>
+                <button type="submit" class="botao">Enviar mensagem</button>
+                <p class="aviso" role="status"></p>
+            </form>
+        </section>
     </main>
 
-    
-    <script src="js/srcipt.js"></script>
-</body>
 <footer class="rodape">
     <div class="info">
         <div class="infoMarca">
-            <img src="imagems/logo.png" alt="">
+            <img src="imagems/logo.png" alt="Clothing Story">
             <p>Aviso: navegar por aqui pode despertar desejos de renovar o guarda-roupa! 😍 Descubra tendências,
                 encontre seus favoritos e deixe seu estilo falar mais alto!</p>
         </div>
         <div class="infoSite">
-            <p>Navege pelo site</p>
+            <p>Navegue pelo site</p>
             <ul class="infoNav">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="produtos.html">Produtos</a></li>
@@ -67,17 +63,33 @@
         </div>
         <div class="feedback">
             <h4>Deixe o seu feedback</h4>
-                <form class="Formulario">
-                    <label for="emailFeedbak">feedback</label>
-                    <input type="email" placeholder="Digite o seu email" class="emailFeedbak" required>
-                    <textarea class="menssagemFeedback" placeholder="Escreva a sua menssagem..."></textarea>
-                    <input type="button" value="Enviar feedback" id="btn-feedback">
-                </form>
+            <form class="Formulario" id="formFeedback">
+                <label for="emailFeedback">E-mail</label>
+                <input type="email" id="emailFeedback" name="email" placeholder="Digite o seu email" required>
+                <label for="mensagemFeedback">Mensagem</label>
+                <textarea id="mensagemFeedback" name="mensagem" placeholder="Escreva a sua mensagem..." required></textarea>
+                <button type="submit" class="botao claro">Enviar feedback</button>
+                <p class="aviso" role="status"></p>
+            </form>
         </div>
     </div>
     <div class="elaborado">
         <p>Elaborado por: Fernando Mendes mariano &copy; 2026</p>
     </div>
 </footer>
+
+    <aside class="carrinho" id="carrinho" aria-label="Sacola de compras" hidden>
+        <div class="carrinhoTopo">
+            <h3>Sua sacola</h3>
+            <button type="button" class="fechar" id="fecharCarrinho" aria-label="Fechar sacola">✕</button>
+        </div>
+        <ul id="itensCarrinho"></ul>
+        <p class="total">Total: <strong id="totalCarrinho">R$ 0,00</strong></p>
+        <button type="button" class="botao" id="finalizar">Finalizar pedido</button>
+        <p class="aviso" id="avisoCarrinho" role="status"></p>
+    </aside>
+
+    <script src="js/srcipt.js"></script>
+</body>
 
 </html>
